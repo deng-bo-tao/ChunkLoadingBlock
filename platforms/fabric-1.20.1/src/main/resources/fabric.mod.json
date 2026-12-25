@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "chunkloadingblock",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "name": "区块加载方块 (Chunk Loading Block)",
   "description": "A dirt-like block that keeps a circular area of chunks loaded. Right-click it to set the radius; radius 0 is off, and breaking the block releases its chunks. Crafted from one dirt.",
   "authors": ["deng-bo-tao"],

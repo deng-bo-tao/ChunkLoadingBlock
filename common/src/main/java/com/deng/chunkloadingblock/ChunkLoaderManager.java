@@ -181,6 +181,67 @@ public final class ChunkLoaderManager {
         return covered.contains(chunkLong);
     }
 
+    /**
+     * Squared distance from a position to the nearest active loader block's
+     * centre (block position + 0.5 on each axis), used as the virtual fake
+     * player's position by the natural-spawning hooks.
+     */
+    public synchronized double nearestActiveBlockDistanceSquared(ServerLevel level,
+                                                                 double x, double y, double z) {
+        LinkedHashMap<BlockPos, Integer> dimensionRecords = records.get(dimensionKey(level));
+        double best = Double.POSITIVE_INFINITY;
+        if (dimensionRecords != null) {
+            for (Map.Entry<BlockPos, Integer> entry : dimensionRecords.entrySet()) {
+                if (entry.getValue() <= 0) {
+                    continue;
+                }
+                BlockPos pos = entry.getKey();
+                double dx = (pos.getX() + 0.5) - x;
+                double dy = (pos.getY() + 0.5) - y;
+                double dz = (pos.getZ() + 0.5) - z;
+                double distance = dx * dx + dy * dy + dz * dz;
+                if (distance < best) {
+                    best = distance;
+                }
+            }
+        }
+        return best;
+    }
+
+    /** Horizontal squared distance to the nearest active loader block's centre. */
+    public synchronized double nearestActiveBlockHorizontalDistanceSquared(ServerLevel level,
+                                                                           double x, double z) {
+        LinkedHashMap<BlockPos, Integer> dimensionRecords = records.get(dimensionKey(level));
+        double best = Double.POSITIVE_INFINITY;
+        if (dimensionRecords != null) {
+            for (Map.Entry<BlockPos, Integer> entry : dimensionRecords.entrySet()) {
+                if (entry.getValue() <= 0) {
+                    continue;
+                }
+                BlockPos pos = entry.getKey();
+                double dx = (pos.getX() + 0.5) - x;
+                double dz = (pos.getZ() + 0.5) - z;
+                double distance = dx * dx + dz * dz;
+                if (distance < best) {
+                    best = distance;
+                }
+            }
+        }
+        return best;
+    }
+
+    public synchronized boolean hasActiveBlocks(ServerLevel level) {
+        LinkedHashMap<BlockPos, Integer> dimensionRecords = records.get(dimensionKey(level));
+        if (dimensionRecords != null) {
+            for (int radius : dimensionRecords.values()) {
+                if (radius > 0) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private void load() {
         if (!Files.exists(file)) {
             return;

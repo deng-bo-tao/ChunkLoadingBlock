@@ -60,53 +60,69 @@ public final class ChunkLoaderPresence {
         }
     }
 
-    public static boolean isCovered(ChunkMap chunkMap, ChunkPos pos) {
+    /**
+     * ChunkMap's real check requires the player to be horizontally within 128
+     * blocks of the chunk centre. Use the same rule for a virtual fake player
+     * located at each active loader block's centre.
+     */
+    public static boolean isNearActiveBlock(ChunkMap chunkMap, ChunkPos pos) {
         ServerLevel level = levelOf(chunkMap);
-        return level != null && isCovered(level, pos);
-    }
-
-    public static boolean isCovered(ServerLevel level, ChunkPos pos) {
-        return ChunkLoaderManager.get(level).isChunkCovered(level, pos.toLong());
-    }
-
-    public static boolean isCoveredAt(ServerLevel level, double x, double y, double z) {
-        BlockPos pos = BlockPos.containing(x, y, z);
-        return isCovered(level, new ChunkPos(pos));
+        if (level == null) {
+            return false;
+        }
+        double chunkX = (pos.x << 4) + 8.0;
+        double chunkZ = (pos.z << 4) + 8.0;
+        return ChunkLoaderManager.get(level)
+                .nearestActiveBlockHorizontalDistanceSquared(level, chunkX, chunkZ) < 16384.0D;
     }
 
     /**
      * Stand-in for ServerLevel#getNearestPlayer used by NaturalSpawner.
-     * Vanilla's distance checks still run afterwards using virtualDistance;
-     * a real online player is only needed to make the vanilla global natural
-     * spawn count and nearest-player non-null check pass.
+     * Returns the vanilla nearest real player; the distance redirect below
+     * compares it with the simulated fake player at the loader block centre.
+     * A real online player in the same level is still required for vanilla's
+     * natural spawn chunk count and nearest-player non-null check.
      */
     public static Player nearestOrFallback(ServerLevel level, double x, double y, double z,
                                            double radius, boolean checkSpawnRules) {
-        Player nearest = level.getNearestPlayer(x, y, z, radius, checkSpawnRules);
-        if (nearest == null && isCoveredAt(level, x, y, z) && !level.players().isEmpty()) {
-            return level.players().get(0);
-        }
-        return nearest;
+        return level.getNearestPlayer(x, y, z, radius, checkSpawnRules);
     }
 
-    /** Distance override for NaturalSpawner's player-distance gates. */
+    /**
+     * NaturalSpawner's distance gate uses the nearest of (real player,
+     * virtual fake players at active loader blocks). The caller still applies
+     * vanilla's 24-block no-spawn radius and 128-block despawn-distance limit.
+     */
     public static double virtualDistance(Player player, double x, double y, double z) {
-        if (player != null) {
-            Level level = player.level();
-            if (level instanceof ServerLevel serverLevel && isCoveredAt(serverLevel, x, y, z)) {
-                return VIRTUAL_DISTANCE_SQ;
-            }
-            return player.distanceToSqr(x, y, z);
+        if (player == null) {
+            return 0.0D;
         }
-        return 0.0D;
+        double realDistance = player.distanceToSqr(x, y, z);
+        Level level = player.level();
+        if (level instanceof ServerLevel serverLevel) {
+            double fakeDistance = ChunkLoaderManager.get(serverLevel)
+                    .nearestActiveBlockDistanceSquared(serverLevel, x, y, z);
+            if (fakeDistance < realDistance) {
+                return fakeDistance;
+            }
+        }
+        return realDistance;
     }
 
-    /** Distance override for Mob#checkDespawn, so simulated mobs do not despawn when players are far. */
+    /**
+     * Mob#checkDespawn uses the nearest of the real player and the virtual
+     * fake player at the active loader block centre. This reproduces vanilla's
+     * 24/32/128-block despawn and no-action behaviour around the fake player.
+     */
     public static double mobDespawnDistance(Entity target, Entity mob) {
-        if (mob != null && mob.level() instanceof ServerLevel level
-                && isCoveredAt(level, mob.getX(), mob.getY(), mob.getZ())) {
-            return VIRTUAL_DISTANCE_SQ;
+        double realDistance = target.distanceToSqr(mob);
+        if (mob != null && mob.level() instanceof ServerLevel level) {
+            double fakeDistance = ChunkLoaderManager.get(level)
+                    .nearestActiveBlockDistanceSquared(level, mob.getX(), mob.getY(), mob.getZ());
+            if (fakeDistance < realDistance) {
+                return fakeDistance;
+            }
         }
-        return target.distanceToSqr(mob);
+        return realDistance;
     }
 }

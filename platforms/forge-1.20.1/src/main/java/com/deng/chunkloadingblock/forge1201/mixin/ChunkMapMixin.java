@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ChunkMapMixin {
     @Inject(method = "m_183879_", at = @At("HEAD"), cancellable = true)
     private void chunkloadingblock$coveredByLoader(ChunkPos pos, CallbackInfoReturnable<Boolean> cir) {
-        if (ChunkLoaderPresence.isCovered((ChunkMap) (Object) this, pos)) {
+        if (ChunkLoaderPresence.isNearActiveBlock((ChunkMap) (Object) this, pos)) {
             cir.setReturnValue(true);
         }
     }
