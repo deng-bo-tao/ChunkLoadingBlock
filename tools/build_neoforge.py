@@ -21,7 +21,7 @@ NF_VERSION_JSON = Path(os.environ.get(
     "NF_VERSION_JSON",
     r"E:\mc\.minecraft\versions\1.21.1-NeoForge_21.1.268\1.21.1-NeoForge_21.1.268.json",
 ))
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 MOD_ID = "chunkloadingblock"
 
 

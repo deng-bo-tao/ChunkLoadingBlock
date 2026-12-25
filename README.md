@@ -2,11 +2,11 @@
 
 <p align="center"><img src="assets/icon.png" alt="区块加载方块模组肖像" width="230"></p>
 
-> **原创声明**：本模组的代码、玩法设计与文档由 **deng-bo-tao** 原创编写；方块材质与模组肖像由用户提供并用于本模组。未复制其他模组的代码。详见 [ORIGINALITY.md](ORIGINALITY.md)。
+> **原创声明**：本模组的代码、玩法设计与文档由 **deng-bo-tao** 原创编写；方块材质与模组肖像由 Git 作者 **deng-bo-tao** 提供并用于本模组。未复制其他模组的代码。详见 [ORIGINALITY.md](ORIGINALITY.md)。
 
-**版本：1.0.2** · **mod id：`chunkloadingblock`** · 作者：deng-bo-tao · 许可：MIT
+**版本：1.0.3** · **mod id：`chunkloadingblock`** · 作者：deng-bo-tao · 许可：MIT
 
-GitHub：[deng-bo-tao/ChunkLoadingBlock](https://github.com/deng-bo-tao/ChunkLoadingBlock) · Release：[v1.0.2](https://github.com/deng-bo-tao/ChunkLoadingBlock/releases/tag/v1.0.2)
+GitHub：[deng-bo-tao/ChunkLoadingBlock](https://github.com/deng-bo-tao/ChunkLoadingBlock) · Release：[v1.0.3](https://github.com/deng-bo-tao/ChunkLoadingBlock/releases/tag/v1.0.3)
 
 一个泥土属性、石头音效的方块：右键设置以它为中心的圆形区块常加载范围；默认半径 0（不加载）；挖掉方块会释放它加载的区块。用一份泥土即可合成一个。
 
@@ -14,8 +14,8 @@ GitHub：[deng-bo-tao/ChunkLoadingBlock](https://github.com/deng-bo-tao/ChunkLoa
 
 | Minecraft | Fabric | Forge | NeoForge |
 |---|---|---|---|
-| 1.21.1 | `chunkloadingblock-fabric-1.21.1-1.0.2.jar` | `chunkloadingblock-forge-1.21.1-1.0.2.jar` | `chunkloadingblock-neoforge-1.21.1-1.0.2.jar` |
-| 1.20.1 | `chunkloadingblock-fabric-1.20.1-1.0.2.jar` | `chunkloadingblock-forge-1.20.1-1.0.2.jar` | `chunkloadingblock-neoforge-1.20.1-1.0.2.jar` |
+| 1.21.1 | `chunkloadingblock-fabric-1.21.1-1.0.3.jar` | `chunkloadingblock-forge-1.21.1-1.0.3.jar` | `chunkloadingblock-neoforge-1.21.1-1.0.3.jar` |
+| 1.20.1 | `chunkloadingblock-fabric-1.20.1-1.0.3.jar` | `chunkloadingblock-forge-1.20.1-1.0.3.jar` | `chunkloadingblock-neoforge-1.20.1-1.0.3.jar` |
 
 - **Fabric** 需要 Fabric API；1.21.1 测试使用 `0.116.19+1.21.1`，1.20.1 测试使用 `0.92.0+1.20.1`。本模组使用 Fabric API 的命令注册回调与“建筑方块”创造标签页回调。
 - **1.20.1 的 Forge 与 NeoForge 文件是同一份二进制**：Forge 47.4.0 与 NeoForge 47.1.x 都使用 `net.minecraftforge.*` API，本模组同时提供两种模组构造器，因此两边的 JAR 字节相同，任选一个即可。1.21.1 的 Forge 与 NeoForge 分开构建。
@@ -35,7 +35,7 @@ GitHub：[deng-bo-tao/ChunkLoadingBlock](https://github.com/deng-bo-tao/ChunkLoa
 - **挖掉即释放**：方块被破坏（实际移除）时，把它从加载记录中删除并重新计算本维度仍需要的区块；仍被其他区块加载方块需要的重叠区块会保留。**卸载是取消强制加载**：方块周围仍在玩家模拟/渲染范围内的区块本来就会继续加载，这是正常现象；请用 `/forceload query` 或走到足够远后再确认。
 - **重叠与持久化**：多个加载方块可以重叠，按并集强制加载；记录保存在世界目录的 `data/chunkloadingblock.json`，正常停服重启后恢复。首次使用时会读取已有的强制加载区块：当前记录所需的区块算作本模组的区块，其余作为外部基线保留。**外部基线只在当前服务器运行期间保留**；重启后，与 `/forceload` 等外部来源重叠的区块可能被归入本模组，并在挖掉方块时一并释放。建议不要把本模组与同一区域的 `/forceload` 混用。
 - **创造模式物品栏 / 配方书**：方块已加入原版“建筑方块”创造标签页，创造模式搜索“区块加载方块”即可找到；生存模式获得泥土后，配方解锁进度会让配方书显示该配方。也可以用 `/give @s chunkloadingblock:chunk_loading_block` 直接获取。
-- **模组肖像 / 图标**：用户提供的肖像已裁边缩放为 512×512 的 [assets/icon.png](assets/icon.png)，接入 Fabric `icon`、Forge / NeoForge `logoFile` 以及 README；原图保存在 [assets/portrait.png](assets/portrait.png)。
+- **模组肖像 / 图标**：Git 作者 **deng-bo-tao** 提供的肖像已裁边缩放为 512×512 的 [assets/icon.png](assets/icon.png)，接入 Fabric `icon`、Forge / NeoForge `logoFile` 以及 README；原图保存在 [assets/portrait.png](assets/portrait.png)。
 
 ## 配置界面与内部命令
 
@@ -74,7 +74,7 @@ cd ../..
 python tools/build_neoforge.py 1.21.1
 
 # 1.20.1 NeoForge 与 Forge 共用一个二进制
-Copy-Item release/chunkloadingblock-forge-1.20.1-1.0.2.jar release/chunkloadingblock-neoforge-1.20.1-1.0.2.jar
+Copy-Item release/chunkloadingblock-forge-1.20.1-1.0.3.jar release/chunkloadingblock-neoforge-1.20.1-1.0.3.jar
 ```
 
 NeoForge 1.20.1 不需要单独工程：Forge 1.20.1 的 SRG 重混淆 JAR 同时兼容 NeoForge 47.1.x；已用 NeoForge 47.1.106 专用服务器启动并验证命令/区块加载。
@@ -83,6 +83,7 @@ NeoForge 1.20.1 不需要单独工程：Forge 1.20.1 的 SRG 重混淆 JAR 同�
 
 ## 测试状态
 
+- **1.0.3**：统一素材来源署名为 Git 作者 deng-bo-tao；只改文档/版本号，玩法代码与 1.0.2 相同。六个 JAR 已重新构建。
 - **1.0.2**：六个 JAR 已重新构建。Fabric 1.21.1 与 NeoForge 1.21.1 专用服启动、进度加载与 `Done` 通过；1.20.1 Forge/NeoForge JAR（在 NeoForge 47.1.106 上）启动、进度加载与 `Done` 通过。1.0.2 的改动是创造标签页、配方书解锁进度、文档修正与版本号。
 - **服务端功能测试（1.0.0 / 1.0.1 构建，区块逻辑未变）**：Fabric 1.21.1、Fabric 1.20.1、NeoForge 1.21.1、以及 1.20.1 Forge JAR 在 NeoForge 47.1.106 上通过放置方块、设置半径 2、`/forceload query` 验证 12 个区块、移除方块、验证只剩事先 `/forceload` 的基线区块。Fabric 1.21.1 还验证了停服重启后 12 个区块保留、移除方块后释放。
 - **数据包**：配方、战利品表、模型、语言文件、进度加载无报错。Fabric 1.21.1 上 `/loot spawn ... loot chunkloadingblock:blocks/chunk_loading_block` 实测掉落 1 个“Chunk Loading Block”；1.21.1 加载共 1400 个 advancements，1.20.1 加载共 1272 个。配方尚未在客户端里手动合成验证。
@@ -98,6 +99,7 @@ NeoForge 1.20.1 不需要单独工程：Forge 1.20.1 的 SRG 重混淆 JAR 同�
 - 圆形按区块中心判定，边界有阶梯感；如果你希望“按方块圆周相交”或“半径单位为方块”，需要另行调整规则。
 - 强制加载通过原版 `ServerLevel#setChunkForced` 与 `getForcedChunks` 管理，没有 Mixin；与 `/forceload` 等外部来源在**同一区块**上叠加时，所有权可能互相影响，且外部基线不跨重启保留。建议不要在同一区域混用。
 - 移除本模组前，请先挖掉所有区块加载方块，以免遗留原版强制加载区块。
+- 方块材质由 Git 作者 **deng-bo-tao** 提供，已缩放为 64×64 的 `assets/chunkloadingblock/textures/block/chunk_loading_block.png`；模组肖像原图保存在 `assets/portrait.png`。
 
 ## 许可
 

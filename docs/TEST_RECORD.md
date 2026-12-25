@@ -1,6 +1,6 @@
 # 测试记录 / Test Record
 
-日期：2026-12-25 · 版本：1.0.2（上传 Git 后由 1.0.1 递增；核心玩法功能测试在 1.0.0 构建上完成，1.0.1 加入肖像，1.0.2 加入创造标签页/配方书解锁并修正文档）
+日期：2026-12-25 · 版本：1.0.3（上传 Git 后由 1.0.2 递增；1.0.3 仅统一素材来源署名与版本号；核心玩法功能测试在 1.0.0 构建上完成，1.0.1 加入肖像，1.0.2 加入创造标签页/配方书解锁并修正文档）
 
 ## 环境
 
@@ -74,9 +74,9 @@ forceload remove 0 0
 - **配置界面实机点击**：未在自动测试中启动 1.21.1/1.20.1 客户端并点击方块。已通过 `javap -c` 检查两个版本的 `MultiPlayerGameMode.performUseItemOn`：1.20.1 会调用 `BlockState.use(...)`，1.21.1 会先调用 `useItemOn(...)` 并在 `PASS_TO_DEFAULT_BLOCK_INTERACTION` 后调用 `useWithoutItem(...)`；本模组的客户端分支会在这些调用中打开界面。保存时调用 `ClientPacketListener.sendCommand("chunkloadingblock set ...")`，两个版本均存在该方法。服务端命令与半径保存已经用 RCON 验证。
 - **配方实际合成**：未在测试客户端里手动用泥土合成；服务端加载数据包未报错，配方 JSON 与掉落 JSON 使用各自版本格式（1.20.1 `recipes` / `loot_tables`，1.21.1 `recipe` / `loot_table`）。战利品表已用 1.21.1 的 `/loot` 命令实测通过。
 - **Forge 1.21.1 运行时**：ForgeGradle 已成功解析依赖并编译 Forge 52.0.53 版本；本次自动化的 `runServer` 在下载 Minecraft 客户端资源时耗时较长，未在收尾前完成 `Done`，因此没有把它计作运行时通过。1.20.1 Forge JAR 在 NeoForge 47.1.106 上完成运行时测试；未单独安装实际 Forge 47.4.0 服务器。
-- **依赖**：Fabric 版本依赖 Fabric API（命令注册回调；1.0.2 起还使用“建筑方块”创造标签页回调）。1.20.1 测试时 Fabric API 0.92.4+ 要求 Loader >= 0.16.10，因此使用 0.92.0；用户环境请使用与自身 Loader 匹配的版本。
-- 方块纹理按用户提供的 1536×1536 素材缩放到 64×64，工程中两份版本目录各有一份。
-- 模组肖像按用户提供的 1536×1536 素材裁边缩放到 512×512，作为 `icon.png` 接入 Fabric `icon`、Forge / NeoForge `logoFile`，并作为 README 顶部图片；原图保存在 `assets/portrait.png`。
+- **依赖**：Fabric 版本依赖 Fabric API（命令注册回调；1.0.2 起还使用“建筑方块”创造标签页回调）。1.20.1 测试时 Fabric API 0.92.4+ 要求 Loader >= 0.16.10，因此使用 0.92.0；请使用与自身 Loader 匹配的版本。
+- 方块纹理按 Git 作者 **deng-bo-tao** 提供的 1536×1536 素材缩放到 64×64，工程中两份版本目录各有一份。
+- 模组肖像按 Git 作者 **deng-bo-tao** 提供的 1536×1536 素材裁边缩放到 512×512，作为 `icon.png` 接入 Fabric `icon`、Forge / NeoForge `logoFile`，并作为 README 顶部图片；原图保存在 `assets/portrait.png`。
 - **1.0.1 补充烟测**：加入肖像/版本号后重新构建六个 JAR；Fabric 1.21.1 与 NeoForge 1.21.1 专用服务器分别显示 `chunkloadingblock 1.0.1` 并 `Done`。1.0.1 未改变任何玩法代码。
 
 ## 1.0.2 修复与上传（2026-12-25）
@@ -106,6 +106,11 @@ forceload remove 0 0
 - 已安装到本地 1.21.1 Fabric / NeoForge 主实例；六个 1.0.2 JAR 已上传 GitHub / Release `v1.0.2`。
 - 未做自动化客户端创造标签页点击；标签页与配方书解锁通过编译及数据包加载验证。
 - **1.0.2 上传前文档核对**：修正了“只使用 Fabric API 命令回调”“1.21.1 Fabric/NeoForge 已复制到本地实例”“外部基线跨重启保留”“Forge 1.21.1 专用服测试进行中”等不准确或仅属本机的描述；README 不再写死本机 JDK 路径，并明确 1.21.1 Forge 目前仅编译验证、1.20.1 Forge JAR 是在 NeoForge 47.1.106 上验证。
+
+## 1.0.3 署名统一（2026-12-25）
+
+- 将文档、原创声明、测试记录与 Release 说明中所有不具名的素材提供方表述改为 **Git 作者 deng-bo-tao**。
+- 六个 JAR 重新构建为 1.0.3（玩法代码与 1.0.2 相同），并重新发布 GitHub Release。
 
 ## 原始输出（压缩记录）
 
