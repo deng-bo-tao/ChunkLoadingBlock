@@ -98,7 +98,6 @@ NeoForge 1.20.1 不需要单独工程：Forge 1.20.1 的 SRG 重混淆 JAR 同�
 - 圆形按区块中心判定，边界有阶梯感；如果你希望“按方块圆周相交”或“半径单位为方块”，需要另行调整规则。
 - 强制加载通过原版 `ServerLevel#setChunkForced` 与 `getForcedChunks` 管理，没有 Mixin；与 `/forceload` 等外部来源在**同一区块**上叠加时，所有权可能互相影响，且外部基线不跨重启保留。建议不要在同一区域混用。
 - 移除本模组前，请先挖掉所有区块加载方块，以免遗留原版强制加载区块。
-- 方块材质用户提供，已缩放为 64×64 的 `assets/chunkloadingblock/textures/block/chunk_loading_block.png`；模组肖像原图保存在 `assets/portrait.png`。
 
 ## 许可
 
