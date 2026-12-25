@@ -1,6 +1,6 @@
-7ee76c4502bb58ccb61dfae7de79e08034b26d904de3eeeaae195bc33ab9c35c  chunkloadingblock-fabric-1.20.1-1.0.1.jar
-8cd2bcefeb818deb39984aefe16c0ee86aa79ac42b92f7a0f5a8504e932c5245  chunkloadingblock-fabric-1.21.1-1.0.1.jar
-56a6f38bc285bb5e6fbaeef92dbf340aee9675a07daa03eb173d8c11eb62a5cd  chunkloadingblock-forge-1.20.1-1.0.1.jar
-0bea4099ade7e7c9b58767a5db16505d5dc4d9e1f04221091025d97183a5986b  chunkloadingblock-forge-1.21.1-1.0.1.jar
-56a6f38bc285bb5e6fbaeef92dbf340aee9675a07daa03eb173d8c11eb62a5cd  chunkloadingblock-neoforge-1.20.1-1.0.1.jar
-45bcf31a84df9510099938823be75fdc7e91c3edf175b79e2fe9c9527ffc14aa  chunkloadingblock-neoforge-1.21.1-1.0.1.jar
+60adb6af2538e99f6251f17dbb1150052e8dedb3d4ccb98e3b300196e0a52724  chunkloadingblock-fabric-1.20.1-1.0.2.jar
+06cc011a0eea25c3554150b4333d83da3169d9e92ab39beb3677d429adeb59c4  chunkloadingblock-fabric-1.21.1-1.0.2.jar
+0adfda0f6077ac535595441aef778e0854f4863c2dea696ee0b25a0e718ebc46  chunkloadingblock-forge-1.20.1-1.0.2.jar
+1261ee2ec350e3d48f4a779e5617f874af6bb429f453883cbd2fdccaf94f2e1c  chunkloadingblock-forge-1.21.1-1.0.2.jar
+0adfda0f6077ac535595441aef778e0854f4863c2dea696ee0b25a0e718ebc46  chunkloadingblock-neoforge-1.20.1-1.0.2.jar
+609bd9c3c2d47841b5ddb61845a8098efd3a64f3d8a5dcf41bbe3bb627c7c727  chunkloadingblock-neoforge-1.21.1-1.0.2.jar

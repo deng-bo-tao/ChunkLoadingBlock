@@ -8,6 +8,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -32,7 +33,14 @@ public final class ChunkLoadingBlockForge {
         IEventBus modEventBus = context.getModEventBus();
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
+        modEventBus.addListener(ChunkLoadingBlockForge::onBuildCreativeTab);
         MinecraftForge.EVENT_BUS.addListener(ChunkLoadingBlockForge::onRegisterCommands);
+    }
+
+    private static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey().location().toString().equals("minecraft:building_blocks")) {
+            event.accept(() -> ITEM.get());
+        }
     }
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {

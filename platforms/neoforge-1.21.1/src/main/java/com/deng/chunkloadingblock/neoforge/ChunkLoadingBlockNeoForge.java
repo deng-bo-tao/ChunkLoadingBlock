@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -29,7 +30,14 @@ public final class ChunkLoadingBlockNeoForge {
     public ChunkLoadingBlockNeoForge(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
+        modEventBus.addListener(ChunkLoadingBlockNeoForge::onBuildCreativeTab);
         NeoForge.EVENT_BUS.addListener(ChunkLoadingBlockNeoForge::onRegisterCommands);
+    }
+
+    private static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey().location().toString().equals("minecraft:building_blocks")) {
+            event.accept(ITEM.get());
+        }
     }
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {

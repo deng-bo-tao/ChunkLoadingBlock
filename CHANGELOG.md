@@ -1,5 +1,20 @@
 # 更新日志 / Changelog
 
+## 1.0.2 — 2026-12-25
+
+- 修复玩家“找不到方块”：将方块物品加入原版“建筑方块”创造标签页：
+  - Fabric：`ItemGroupEvents.modifyEntriesEvent`；
+  - Forge 1.20.1 / 1.21.1 与 NeoForge 1.21.1：`BuildCreativeModeTabContentsEvent`。
+- 新增配方解锁进度：获得泥土后，配方书会显示“区块加载方块”的配方。
+- 六个 JAR 重新构建并上传 GitHub / Release `v1.0.2`。
+- 文档核对与修正：
+  - 删除 README 中“已复制到本地实例”等仅属于本机的描述；
+  - 构建说明不再写死本机 JDK 路径，并说明 `tools/build_neoforge.py` 是本地离线脚本；
+  - 明确区分“已运行时验证的平台”与“仅编译验证的平台”（1.21.1 Forge 目前仅编译验证；1.20.1 Forge JAR 是在 NeoForge 47.1.106 上验证）；
+  - 明确取消强制加载后，玩家附近的区块仍会因玩家自身加载范围保持加载；
+  - 澄清与 `/forceload` 重叠时的外部基线只在当前服务器运行期间保留，不跨重启；
+  - 将“全部泥土属性”等可能过度断言的表述改为列出的基础属性继承说明。
+
 ## 1.0.1 — 2026-12-25
 
 - 接入用户提供的模组肖像：裁边为 512×512 的 `icon.png`，用于 Fabric `icon`、Forge / NeoForge `logoFile` 与 README 展示。

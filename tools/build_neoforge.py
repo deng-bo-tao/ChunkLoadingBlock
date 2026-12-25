@@ -17,8 +17,11 @@ BUILD = Path(os.environ.get("CLB_BUILD", r"E:\mc\chunkloadingblock_build"))
 JDK_HOME = Path(os.environ.get("JDK_HOME", r"E:\mc\_jdk\jdk-21.0.13.1+2"))
 MC_LIBRARIES = Path(os.environ.get("MC_LIBRARIES", r"E:\mc\.minecraft\libraries"))
 MC_NAMED_121 = Path(os.environ.get("MC_NAMED_JAR", r"E:\mc\_mc_named.jar"))
-NF_VERSION_JSON = Path(r"E:\mc\.minecraft\versions\1.21.1-NeoForge_21.1.268\1.21.1-NeoForge_21.1.268.json")
-VERSION = "1.0.1"
+NF_VERSION_JSON = Path(os.environ.get(
+    "NF_VERSION_JSON",
+    r"E:\mc\.minecraft\versions\1.21.1-NeoForge_21.1.268\1.21.1-NeoForge_21.1.268.json",
+))
+VERSION = "1.0.2"
 MOD_ID = "chunkloadingblock"
 
 
