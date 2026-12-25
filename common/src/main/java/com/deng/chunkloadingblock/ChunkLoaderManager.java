@@ -49,6 +49,7 @@ public final class ChunkLoaderManager {
     private final Path file;
     private final Map<String, LinkedHashMap<BlockPos, Integer>> records = new LinkedHashMap<>();
     private final Map<String, LevelState> states = new HashMap<>();
+    private final Map<String, Set<Long>> coveredChunks = new HashMap<>();
 
     private static final class LevelState {
         final Set<Long> owned = new HashSet<>();
@@ -117,6 +118,8 @@ public final class ChunkLoaderManager {
                 desired.addAll(ChunkLoaderRules.chunksForBlock(entry.getKey(), entry.getValue()));
             }
         }
+        // Read-only view used by the player-presence hooks (natural spawning).
+        coveredChunks.put(dimension, desired);
 
         LevelState state = states.computeIfAbsent(dimension, ignored -> new LevelState());
         LongSet forced = level.getForcedChunks();
@@ -156,6 +159,26 @@ public final class ChunkLoaderManager {
             level.setChunkForced(ChunkPos.getX(chunk), ChunkPos.getZ(chunk), false);
             iterator.remove();
         }
+    }
+
+    /**
+     * Whether a chunk is inside any loader block's configured radius. Used by
+     * the spawning hooks to simulate a player being near the loader.
+     */
+    public synchronized boolean isChunkCovered(ServerLevel level, long chunkLong) {
+        String dimension = dimensionKey(level);
+        Set<Long> covered = coveredChunks.get(dimension);
+        if (covered == null) {
+            covered = new HashSet<>();
+            LinkedHashMap<BlockPos, Integer> dimensionRecords = records.get(dimension);
+            if (dimensionRecords != null) {
+                for (Map.Entry<BlockPos, Integer> entry : dimensionRecords.entrySet()) {
+                    covered.addAll(ChunkLoaderRules.chunksForBlock(entry.getKey(), entry.getValue()));
+                }
+            }
+            coveredChunks.put(dimension, covered);
+        }
+        return covered.contains(chunkLong);
     }
 
     private void load() {

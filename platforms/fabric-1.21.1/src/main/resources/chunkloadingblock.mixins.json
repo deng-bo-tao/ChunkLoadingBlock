@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.deng.chunkloadingblock.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "chunkloadingblock.refmap.json",
+  "mixins": [
+    "ChunkMapMixin",
+    "NaturalSpawnerMixin",
+    "MobMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -2,7 +2,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
 }
 
-version = '1.0.3'
+version = '1.1.0'
 group = 'com.deng.chunkloadingblock'
 
 base {
@@ -47,4 +47,10 @@ sourceSets {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 21
+}
+
+tasks.named('jar') {
+    manifest {
+        attributes 'MixinConfigs': 'chunkloadingblock.mixins.json'
+    }
 }

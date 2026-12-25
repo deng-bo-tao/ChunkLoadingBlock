@@ -1,5 +1,15 @@
 # 更新日志 / Changelog
 
+## 1.1.0 — 2026-12-25
+
+- 新增**玩家存在模拟（自然刷怪）**：加载圆内区块被视为有玩家在附近，不再需要真实玩家靠近这些区块；原版自然刷怪概率、群系/光照/难度、全局上限仍照常工作。
+- 加载范围内的自然生物不再仅因真实玩家距离远而消失（`Mob#checkDespawn` 的距离判定）。
+- 通过三个 Mixin 实现：`ChunkMap#anyPlayerCloseEnoughForSpawning`、`NaturalSpawner#spawnCategoryForPosition` 的两个玩家距离判定、`Mob#checkDespawn`。
+- 1.20.1 Forge/NeoForge 运行时使用 SRG 命名的专用 Mixin 类；Fabric 使用 Loom 生成的 refmap；NeoForge 1.21.1/Forge 1.21.1 使用命名 Mixin。
+- 限制：同一维度至少需要一名在线玩家；不生成假玩家；村庄、幻翼等依赖真实玩家状态的机制不在模拟范围内。
+- 六个 JAR 重新构建；Fabric 1.21.1、NeoForge 1.21.1 与 1.20.1 Forge/NeoForge 共用 JAR（NeoForge 47.1.106）启动时 Mixin 加载通过。自然刷怪未能在自动测试中实机验证（无在线测试玩家）。
+- 保留 1.0.3 的署名统一改动。
+
 ## 1.0.3 — 2026-12-25
 
 - 统一素材来源署名：方块材质与模组肖像均标注为 Git 作者 **deng-bo-tao** 提供；README、ORIGINALITY、测试记录、Release 说明与仓库简介同步修正。

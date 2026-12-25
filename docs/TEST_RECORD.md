@@ -1,6 +1,6 @@
 # 测试记录 / Test Record
 
-日期：2026-12-25 · 版本：1.0.3（上传 Git 后由 1.0.2 递增；1.0.3 仅统一素材来源署名与版本号；核心玩法功能测试在 1.0.0 构建上完成，1.0.1 加入肖像，1.0.2 加入创造标签页/配方书解锁并修正文档）
+日期：2026-12-25 · 版本：1.1.0（新增玩家存在模拟/自然刷怪 Mixin；核心区块功能测试在 1.0.0 构建上完成，1.0.1 加入肖像，1.0.2 加入创造标签页/配方书解锁并修正文档，1.0.3 统一署名，1.1.0 加入自然刷怪模拟）
 
 ## 环境
 
@@ -111,6 +111,27 @@ forceload remove 0 0
 
 - 将文档、原创声明、测试记录与 Release 说明中所有不具名的素材提供方表述改为 **Git 作者 deng-bo-tao**。
 - 六个 JAR 重新构建为 1.0.3（玩法代码与 1.0.2 相同），并重新发布 GitHub Release。
+
+## 1.1.0 玩家存在模拟（2026-12-25）
+
+需求：加载圆内的区块要模拟玩家在附近，至少要让自然刷怪等工作，而不是只做原版 `/forceload`。
+
+实现：
+
+- `common/.../mixin/ChunkMapMixin`：`@Inject` 到 `ChunkMap#anyPlayerCloseEnoughForSpawning` HEAD；加载圆内的区块直接允许进入原版自然刷怪循环。
+- `common/.../mixin/NaturalSpawnerMixin`：对 `NaturalSpawner#spawnCategoryForPosition(...6 args...)` 内 `ServerLevel#getNearestPlayer(DDDDZ)` 和 `Player#distanceToSqr(DDD)` 做 `@Redirect`。加载圆内有玩家在线时用虚拟距离（32 格）替代远距离真实玩家，使 `isRightDistanceToPlayerAndSpawnPoint` 与 `isValidSpawnPostitionForType` 的玩家距离门槛通过；原版生物群系、光照、难度、概率、全局上限与局部上限保持不变。
+- `common/.../mixin/MobMixin`：对 `Mob#checkDespawn` 的 `Entity#distanceToSqr(Entity)` 做 `@Redirect`；加载圆内自然生物用虚拟距离 32 格，避免真实玩家远离时立即消失。
+- `ChunkLoaderPresence`：按 `ChunkLoaderManager` 的加载圆记录判定是否被覆盖；不创建假玩家，也不额外添加玩家区块 ticket。
+- 1.20.1 Forge/NeoForge 共用 JAR 使用 `forge1201.mixin` 包的 SRG 命名 Mixin 类（`chunkloadingblock-forge1201.mixins.json`，通过 `MixinConfigs` manifest 载入）；Fabric 1.20.1/1.21.1 使用 Loom 生成的 refmap；NeoForge 1.21.1 通过 `neoforge.mods.toml` 的 `[[mixins]]` 载入；Forge 1.21.1 通过 `MixinConfigs` manifest 载入。
+
+验证：
+
+- Fabric 1.21.1 专用服：三个 Mixin 均加载进入目标类，`Done`，无异常；测试加载圆内有强制加载区块时未出现异常。
+- NeoForge 1.21.1 专用服：三个 Mixin 均加载，`Done`。
+- 1.20.1 Forge JAR（在 NeoForge 47.1.106 上）：三个 SRG Mixin 均加载，`Done`。
+- Fabric 1.20.1：服务器启动 `Done`，无异常；此环境 Mixin 日志级别与 1.21.1 不同，未单独取得 Mixin 加载日志。
+- **没有完成自然刷怪的实机验证**：自动测试服务器没有可用的在线测试玩家（曾尝试 Carpet bot，但与当前测试服务器的 Loader/Fabric API 组合不兼容，启动失败，已移除），无法让原版自然刷怪计数非零，也无法实际观察刷怪结果。
+- 因此需要同维度至少一名在线玩家才能验证该功能；1.1.0 的实机刷怪效果与怪物生成后的行为需在真实客户端/有玩家在线的服务器中确认。
 
 ## 原始输出（压缩记录）
 

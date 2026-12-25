@@ -2,7 +2,7 @@ plugins {
     id 'fabric-loom' version '1.11.8'
 }
 
-version = '1.0.3'
+version = '1.1.0'
 group = 'com.deng.chunkloadingblock'
 
 base {
@@ -30,6 +30,12 @@ sourceSets {
         resources {
             srcDir '../../mc-1.20.1/src/main/resources'
         }
+    }
+}
+
+loom {
+    mixin {
+        defaultRefmapName.set('chunkloadingblock.refmap.json')
     }
 }
 
