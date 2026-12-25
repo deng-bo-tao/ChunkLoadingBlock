@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "chunkloadingblock:block/chunk_loading_block"
+  }
+}

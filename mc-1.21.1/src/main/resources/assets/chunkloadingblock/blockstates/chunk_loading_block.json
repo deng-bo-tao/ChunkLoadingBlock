@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chunkloadingblock:block/chunk_loading_block"
+    }
+  }
+}

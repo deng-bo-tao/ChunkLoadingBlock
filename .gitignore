@@ -1,0 +1,22 @@
+# Gradle and ForgeGradle outputs
+.gradle/
+build/
+**/.gradle/
+**/build/
+run/
+run-server/
+**/run/
+**/run-server/
+
+# Local test/debug artifacts
+*.log
+*.pid
+*.tmp
+*.bak
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Older internal builds kept only in the local delivery folder
+release/历史版本/

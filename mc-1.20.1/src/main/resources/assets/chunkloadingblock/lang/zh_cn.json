@@ -1,0 +1,12 @@
+{
+  "block.chunkloadingblock.chunk_loading_block": "区块加载方块",
+  "screen.chunkloadingblock.title": "区块加载配置",
+  "screen.chunkloadingblock.radius": "加载半径（区块，0–32）",
+  "screen.chunkloadingblock.hint": "0 = 不加载；常加载范围是以该方块为圆心的圆形。",
+  "screen.chunkloadingblock.position": "方块坐标：%s, %s, %s",
+  "screen.chunkloadingblock.save": "保存并关闭",
+  "screen.chunkloadingblock.cancel": "取消",
+  "screen.chunkloadingblock.invalid": "请输入 0–32 的整数",
+  "command.chunkloadingblock.not_loader": "该位置不是区块加载方块。",
+  "command.chunkloadingblock.unloaded": "该方块位置未加载。"
+}

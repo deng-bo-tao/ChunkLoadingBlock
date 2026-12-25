@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="chunkloadingblock"
+version="1.0.1"
+displayName="区块加载方块 (Chunk Loading Block)"
+authors="deng-bo-tao"
+logoFile="icon.png"
+description='''区块加载方块 / Chunk Loading Block — 一个泥土属性、石头音效的方块；右键设置以方块为中心的圆形区块常加载半径（单位：区块，0–32），默认 0 不加载；挖掉方块会释放它加载的区块；一份泥土合成一个。Forge 1.20.1。'''
+
+[[dependencies.chunkloadingblock]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.chunkloadingblock]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.20.2)"
+    ordering="NONE"
+    side="BOTH"

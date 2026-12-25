@@ -1,0 +1,12 @@
+{
+  "block.chunkloadingblock.chunk_loading_block": "Chunk Loading Block",
+  "screen.chunkloadingblock.title": "Chunk Loader Configuration",
+  "screen.chunkloadingblock.radius": "Loading radius (chunks, 0–32)",
+  "screen.chunkloadingblock.hint": "0 = disabled; loaded area is a circle centered on this block.",
+  "screen.chunkloadingblock.position": "Block position: %s, %s, %s",
+  "screen.chunkloadingblock.save": "Save & Close",
+  "screen.chunkloadingblock.cancel": "Cancel",
+  "screen.chunkloadingblock.invalid": "Enter an integer from 0 to 32",
+  "command.chunkloadingblock.not_loader": "This position is not a Chunk Loading Block.",
+  "command.chunkloadingblock.unloaded": "That block position is not loaded."
+}

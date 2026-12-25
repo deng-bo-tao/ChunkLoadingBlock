@@ -1,0 +1,44 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+
+version = '1.0.1'
+group = 'com.deng.chunkloadingblock'
+
+base {
+    archivesName = 'chunkloadingblock-forge-1.20.1'
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.minecraftforge.net/' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir '../../common/src/main/java'
+            srcDir '../../mc-1.20.1/src/main/java'
+        }
+        resources {
+            srcDir '../../mc-1.20.1/src/main/resources'
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+tasks.named('jar') {
+    finalizedBy 'reobfJar'
+}
